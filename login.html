@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ورود</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <style>
+    body { background: #f1f5f9; font-family: sans-serif; }
+    .login-box {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box text-center">
+    <h3>ورود به حساب</h3>
+    <input id="user" type="text" class="form-control my-2" placeholder="نام کاربری">
+    <input id="pass" type="password" class="form-control my-2" placeholder="رمز عبور">
+    <button class="btn btn-primary w-100" onclick="login()">ورود</button>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("user").value;
+      const pass = document.getElementById("pass").value;
+      if (user && pass) {
+        localStorage.setItem("loggedIn", "true");
+        alert("✅ ورود موفق بود!");
+        window.location.href = "setItem.html";
+      } else {
+        alert("لطفاً نام کاربری و رمز عبور را وارد کنید");
+      }
+    }
+  </script>
+</body>
+</html>

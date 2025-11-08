@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>وبلاگ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #f1f5f9;
+      font-family: sans-serif;
+    }
+    .container {
+      margin-top: 40px;
+    }
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(0.98);
+    }
+    .card img {
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+      background: #00bfa6;
+    }
+    .btn-add {
+      background: #00bfa6;
+      border: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>📰 وبلاگ</h3>
+      <a href="admin.html" class="btn btn-add">افزودن پست جدید</a>
+    </div>
+
+    <div id="postsContainer" class="row gy-4"></div>
+  </div>
+
+  <script>
+    const postsContainer = document.getElementById("postsContainer");
+    const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+
+    if (posts.length === 0) {
+      postsContainer.innerHTML = "<p class='text-muted'>هنوز پستی نوشته نشده است.</p>";
+    } else {
+      posts.reverse().forEach(post => {
+        const col = document.createElement("div");
+        col.className = "col-md-4";
+        col.innerHTML = `
+          <div class="card" onclick="window.location.href='blog_post.html?id=${post.id}'">
+            ${post.image ? `<img src="${post.image}" class="card-img-top" alt="">` : ""}
+            <div class="card-body">
+              <h5 class="card-title">${post.title}</h5>
+              <p class="card-text text-muted" style="font-size:0.9rem;">${post.content.substring(0, 80)}...</p>
+            </div>
+          </div>`;
+        postsContainer.appendChild(col);
+      });
+    }
+  </script>
+</body>
+</html>

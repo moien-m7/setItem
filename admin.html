@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>پنل ادمین - افزودن پست</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #f1f5f9;
+      font-family: sans-serif;
+    }
+    .container {
+      max-width: 700px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 60px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .btn-primary {
+      background-color: #00bfa6;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #00a38d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3 class="text-center mb-4">✏️ افزودن پست جدید</h3>
+
+    <input id="title" class="form-control mb-3" placeholder="عنوان پست">
+    <input id="image" class="form-control mb-3" placeholder="لینک عکس (اختیاری)">
+    <textarea id="content" class="form-control mb-3" rows="6" placeholder="متن مطلب"></textarea>
+    <button class="btn btn-primary w-100" onclick="addPost()">ذخیره پست</button>
+    <a href="blog.html" class="btn btn-secondary w-100 mt-2">مشاهده وبلاگ</a>
+  </div>
+
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      alert("ابتدا وارد حساب شوید");
+      window.location.href = "login.html";
+    }
+
+    function addPost() {
+      const title = document.getElementById("title").value.trim();
+      const image = document.getElementById("image").value.trim();
+      const content = document.getElementById("content").value.trim();
+
+      if (!title || !content) {
+        return alert("لطفاً عنوان و متن را پر کنید");
+      }
+
+      const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+      posts.push({
+        id: Date.now(),
+        title,
+        image,
+        content,
+        comments: []
+      });
+
+      localStorage.setItem("posts", JSON.stringify(posts));
+      alert("✅ پست با موفقیت اضافه شد");
+      window.location.href = "blog.html";
+    }
+
+    localStorage.setItem("posts", JSON.stringify(posts));
+  </script>
+</body>
+</html>

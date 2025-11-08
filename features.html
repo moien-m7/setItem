@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>ویژگی‌های ما</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #f1f5f9;
+      font-family: sans-serif;
+      color: #333;
+    }
+    .header {
+      background: #00bfa6;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 40px 0;
+    }
+    .btn-feature {
+      background: #00bfa6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .btn-feature:hover {
+      background: #009b89;
+    }
+    .content-box {
+      max-width: 800px;
+      background: white;
+      margin: 0 auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .active-box {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-home {
+      display: block;
+      width: fit-content;
+      margin: 40px auto 60px;
+      background: #00bfa6;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+    }
+    .btn-home:hover {
+      background: #009b89;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>✨ ویژگی‌های سایت ما</h1>
+    <p>برای دیدن جزئیات هر ویژگی روی دکمه‌ها کلیک کنید 👇</p>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-feature" onclick="showFeature('speed')">⚡ سرعت بالا</button>
+    <button class="btn-feature" onclick="showFeature('design')">🎨 طراحی زیبا</button>
+    <button class="btn-feature" onclick="showFeature('security')">🔒 امنیت بالا</button>
+    <button class="btn-feature" onclick="showFeature('comment')">💬 نظر دادن</button>
+    <button class="btn-feature" onclick="showFeature('responsive')">📱 واکنش‌گرا</button>
+  </div>
+
+  <div id="speed" class="content-box">
+    <h4>⚡ سرعت بالا</h4>
+    <p>کدهای سبک و بهینه باعث می‌شوند صفحات سایت با سرعت زیادی بارگذاری شوند.</p>
+  </div>
+
+  <div id="design" class="content-box">
+    <h4>🎨 طراحی زیبا</h4>
+    <p>ما از ترکیب رنگ‌های آرامش‌بخش و رابط کاربری ساده استفاده کرده‌ایم تا تجربه‌ی کاربری لذت‌بخشی داشته باشید.</p>
+  </div>
+
+  <div id="security" class="content-box">
+    <h4>🔒 امنیت بالا</h4>
+    <p>اطلاعات شما در مرورگر به‌صورت محلی ذخیره می‌شود و به هیچ سروری ارسال نمی‌گردد.</p>
+  </div>
+
+  <div id="comment" class="content-box">
+    <h4>💬 نظر دادن</h4>
+    <p>در هر بخش می‌توانید نظر خود را ثبت کرده و تجربه‌تان را با دیگران به اشتراک بگذارید.</p>
+  </div>
+
+  <div id="responsive" class="content-box">
+    <h4>📱 واکنش‌گرا</h4>
+    <p>سایت ما روی موبایل، تبلت و دسکتاپ کاملاً سازگار و زیبا نمایش داده می‌شود.</p>
+  </div>
+
+  <a href="setItem.html" class="btn btn-home">🏠 بازگشت به صفحه اصلی</a>
+
+  <script>
+    function showFeature(id) {
+      document.querySelectorAll(".content-box").forEach(box => {
+        box.classList.remove("active-box");
+      });
+      document.getElementById(id).classList.add("active-box");
+    }
+  </script>
+
+</body>
+</html>

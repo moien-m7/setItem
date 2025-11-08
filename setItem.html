@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+
+    <title>سایت فروشگاهی</title>
+    <style>
+      body {
+        background: #f1f5f9;
+        width: 99%;
+      }
+
+      .dist {
+        width: 60px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      .dist:hover {
+        transform: scale(1.1);
+      }
+
+      .bg-dark {
+        background-color: rgb(14 86 159) !important;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        background-color: #00bfa6;
+        border-radius: 0.5rem;
+        width: 95%;
+        margin: 3rem auto;
+        box-shadow: 0 4px 8px rgb(91 91 91 / 70%);
+        transition: all 0.4s ease;
+        cursor: pointer;
+      }
+
+      .card:hover {
+        transform: scale(0.95);
+        transition: 300ms;
+      }
+      .card-img-top {
+        width: 200px;
+        height: 200px;
+        object-fit: contain;
+        float: right;
+        margin-right: 6rem;
+        margin-top: -4rem;
+      }
+
+      .card-title {
+        text-align: end;
+        padding: 10px;
+        font-size: 1rem;
+      }
+
+      .card-text {
+        float: right;
+      }
+
+      .grid .card {
+        flex-direction: column;
+        width: 485px;
+        height: 280px;
+        background: #00bfa6;
+        text-align: center;
+        display: flex;
+        justify-content: space-around;
+      }
+
+      .grid .card-img-top {
+        margin: 10px auto;
+        width: 160px;
+        height: 160px;
+        float: none;
+      }
+
+      .grid .card-title {
+        text-align: center;
+        font-size: 0.9rem;
+        margin-top: auto;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        transition: all 0.4s ease;
+      }
+      @media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .card img {
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="deedpool">
+      <header class="p-3 bg-dark text-white">
+        <div class="container">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start"
+          >
+            <a
+              href="/"
+              class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+              <svg
+                class="bi me-2"
+                width="40"
+                height="32"
+                role="img"
+                aria-label="Bootstrap"
+              >
+                <use xlink:href="#bootstrap"></use>
+              </svg>
+            </a>
+
+            <ul
+              class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0"
+            >
+              <li><a href="setItem.html" class="nav-link px-2 text-secondary">خانه </a></li>
+              <li><a href="features.html" class="nav-link px-2 text-white">ویژگی </a></li>
+              <li><a href="blog.html" class="nav-link px-2 text-white">وبلاگ</a></li>
+              <li><a href="admin.html" class="nav-link px-2 text-white">پنل ادمین</a></li>
+              <li><a href="about.html" class="nav-link px-2 text-white">درباره ما </a></li>
+            </ul>
+
+            <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3">
+              <input
+                type="search"
+                class="form-control form-control-dark"
+                placeholder="Search..."
+                aria-label="Search"
+              />
+            </form>
+
+            <div class="text-end">
+              <button type="button" class="btn btn-outline-light me-2">
+                Login
+              </button>
+              <button type="button" class="btn btn-warning">Sign-up</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- دکمه تغییر چینش -->
+      <div>
+        <img
+          onclick="toggleLayout()"
+          class="dist"
+          src="../equals-svgrepo-com.svg"
+          alt=""
+          title="تغییر چینش"
+        />
+      </div>
+
+      <div class="row"></div>
+
+      <div class="container">
+        <footer class="py-5">
+          <div class="row">
+            <div class="col-6 col-md-2 mb-3">
+              <h5>Section</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">Home</a>
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary"
+                    >Features</a
+                  >
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary"
+                    >Pricing</a
+                  >
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">FAQs</a>
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">About</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-6 col-md-2 mb-3">
+              <h5>Section</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">Home</a>
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary"
+                    >Features</a
+                  >
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary"
+                    >Pricing</a
+                  >
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">FAQs</a>
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">About</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-6 col-md-2 mb-3">
+              <h5>Section</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">Home</a>
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary"
+                    >Features</a
+                  >
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary"
+                    >Pricing</a
+                  >
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">FAQs</a>
+                </li>
+                <li class="nav-item mb-2">
+                  <a href="#" class="nav-link p-0 text-body-secondary">About</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-5 offset-md-1 mb-3">
+              <form>
+                <h5>Subscribe to our newsletter</h5>
+                <p>Monthly digest of what's new and exciting from us.</p>
+                <div class="d-flex flex-column flex-sm-row w-100 gap-2">
+                  <label for="newsletter1" class="visually-hidden"
+                    >Email address</label
+                  >
+                  <input
+                    id="newsletter1"
+                    type="email"
+                    class="form-control"
+                    placeholder="Email address"
+                  />
+                  <button class="btn btn-primary" type="button">
+                    Subscribe
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top"
+          >
+            <p>© 2025 Company, Inc. All rights reserved.</p>
+            <ul class="list-unstyled d-flex">
+              <li class="ms-3">
+                <a class="link-body-emphasis" href="#" aria-label="Instagram"
+                  ><svg class="bi" width="24" height="24">
+                    <use xlink:href="#instagram"></use>
+                  </svg>
+                </a>
+              </li>
+              <li class="ms-3">
+                <a class="link-body-emphasis" href="#" aria-label="Facebook"
+                  ><svg class="bi" width="24" height="24" aria-hidden="true">
+                    <use xlink:href="#facebook"></use>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      let isGrid = false;
+
+      async function moein() {
+        var ted = await fetch("https://fakestoreapi.com/products");
+        var data = await ted.json();
+
+        const skipIds = [1, 20];
+        data = data.filter((item) => !skipIds.includes(item.id));
+
+        const row = document.querySelector(".row");
+        row.innerHTML = "";
+        data.forEach(function (item) {
+          row.innerHTML += `
+            <div class="card"  onclick="window.location.href='product_details.html?id=${item.id}'">
+              <img src="${item.image}" class="card-img-top" alt="..." />
+              <div class="card-body">
+                <h5 class="card-title">${item.title}</h5>
+              </div>
+            </div>`;
+        });
+      }
+
+      function toggleLayout() {
+        isGrid = !isGrid;
+        document.querySelector(".row").classList.toggle("grid", isGrid);
+      }
+
+      moein();
+    </script>
+  </body>
+</html>
